@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Школа приключений: задания для начальной школы</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EAF6FF;--card:#fff;--ink:#17325C;--mut:#51648A;--line:#CFE2F5;--ok:#1B8F52;--okbg:#DDF6E8;--bad:#C93A30;--badbg:#FDE5E2;--sun:#FFC73A;
+--math:#2F6BE0;--rus:#D9473A;--world:#1E8A53;--eng:#7C3FD6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1B33;--card:#1A2A4A;--ink:#EEF4FF;--mut:#A9B8D6;--line:#2C4068;--okbg:#14412C;--badbg:#4A1F1F;--ok:#6FE0A3;--bad:#FF8E85;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1B33;--card:#1A2A4A;--ink:#EEF4FF;--mut:#A9B8D6;--line:#2C4068;--okbg:#14412C;--badbg:#4A1F1F;--ok:#6FE0A3;--bad:#FF8E85;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:600;line-height:1.4}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-weight:900;font-size:clamp(28px,7vw,40px);line-height:1.1;margin:8px 0 6px}
+.sub{color:var(--mut);margin:0 0 20px;font-size:18px}
+.total{display:inline-block;background:var(--sun);color:#3A2A00;font-weight:900;border-radius:99px;padding:4px 14px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sbj{border:0;border-radius:24px;padding:18px 14px;color:#fff;background:var(--c);text-align:left;font:inherit;cursor:pointer;min-height:150px;display:flex;flex-direction:column;gap:4px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.sbj:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.sbj .e{font-size:44px;line-height:1}.sbj b{font-size:20px;font-weight:900}.sbj span{font-size:15px;opacity:.95}
+.sbj .st{margin-top:auto;font-size:18px;letter-spacing:2px}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.ghost{background:transparent;border:2px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 16px;font:inherit;font-weight:900;cursor:pointer}
+.dots{display:flex;gap:8px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.d{background:var(--c)}.dots i.n{outline:3px solid var(--c);outline-offset:2px}
+.card{background:var(--card);border-radius:28px;padding:22px 18px;border-top:10px solid var(--c);box-shadow:0 6px 20px rgba(23,50,92,.12);text-align:center}
+.big{font-size:clamp(44px,13vw,76px);font-weight:900;line-height:1.1;margin:6px 0 4px}
+.q{font-size:20px;margin:0 0 18px;color:var(--mut)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{font:inherit;font-weight:900;font-size:clamp(20px,5vw,26px);padding:16px 8px;border-radius:18px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:64px}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{min-height:28px;font-size:18px;margin:16px 0 8px}
+.go{background:var(--c);color:#fff;border:0;border-radius:99px;padding:14px 32px;font:inherit;font-weight:900;font-size:20px;cursor:pointer}
+.go[hidden]{display:none}
+.stars{font-size:clamp(44px,14vw,72px);letter-spacing:6px;margin:8px 0}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+@media (prefers-reduced-motion:no-preference){.opt.bad{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const uniq=(ans,c)=>{const s=new Set([ans]);for(const x of c){if(s.size>=4)break;s.add(x)}return shuffle([...s])};
+const S={
+ math:{n:'Математика',e:'🔢',c:'--math',t:'Примеры до 20 и таблица умножения'},
+ rus:{n:'Русский язык',e:'✏️',c:'--rus',t:'Вставь пропущенную букву'},
+ world:{n:'Окружающий мир',e:'🌍',c:'--world',t:'Природа и животные'},
+ eng:{n:'English',e:'🔤',c:'--eng',t:'Как это по‑английски?'}
+};
+const RUS=[['ж_знь','и','ы','После «ж» и «ш» пишем «и»: жизнь.'],['ш_на','и','ы','После «ш» пишем «и»: шина.'],
+['ч_до','у','ю','После «ч» пишем «у»: чудо.'],['щ_ка','у','а','После «щ» пишем «у»: щука.'],
+['в_рона','о','а','Проверь словом «вороны»: ворона.'],['с_бака','о','а','Словарное слово: собака.'],
+['м_локо','о','а','Словарное слово: молоко.'],['з_ма','и','е','Проверь словом «зимы»: зима.'],
+['тр_ва','а','о','Проверь словом «травы»: трава.'],['г_ра','о','а','Проверь словом «горы»: гора.']];
+const WORLD=[['🐝','Кто делает мёд?',['Пчела','Муха','Жук'],'Пчела','Пчёлы собирают нектар и делают мёд.'],
+['🌍','Как называется наша планета?',['Земля','Марс','Венера'],'Земля','Мы живём на планете Земля.'],
+['🌱','Что нужно растениям для роста?',['Свет и вода','Только лёд','Конфеты'],'Свет и вода','Растениям нужны свет, вода и воздух.'],
+['🐧','Какое животное — птица?',['Пингвин','Кит','Заяц'],'Пингвин','Пингвин — птица, но не умеет летать.'],
+['🐻','Кто зимой спит в берлоге?',['Медведь','Лиса','Волк'],'Медведь','Медведь зимой спит в берлоге.'],
+['🍂','Какое время года идёт после лета?',['Осень','Весна','Зима'],'Осень','Лето, осень, зима, весна.'],
+['🧊','Из чего получается лёд?',['Из воды','Из песка','Из камня'],'Из воды','Вода при холоде замерзает.'],
+['🌙','Что светит на небе ночью?',['Луна','Радуга','Облако'],'Луна','Ночью мы видим Луну и звёзды.'],
+['🌧️','Что идёт из тучи?',['Дождь','Песок','Листья'],'Дождь','Из туч падает дождь или снег.']];
+const ENG=[['🐱','cat'],['🐶','dog'],['🍎','apple'],['📖','book'],['☀️','sun'],['🐟','fish'],['🌳','tree'],['🏠','house'],['🚗','car'],['🐦','bird']];
+const gen={
+ math(){const t=R(0,2);let a,b,q,r;
+  if(t==0){a=R(3,12);b=R(2,20-a);q=a+' + '+b;r=a+b}
+  else if(t==1){a=R(8,20);b=R(2,a-1);q=a+' − '+b;r=a-b}
+  else{a=R(2,9);b=R(2,9);q=a+' × '+b;r=a*b}
+  const o=uniq(r,shuffle([r+1,r-1,r+2,r-2,r+10,r-10].filter(x=>x>=0)));
+  return{big:q+' = ?',q:'Сколько получится?',o,a:r,why:q+' = '+r}},
+ rus(x){return{big:x[0],q:'Какая буква пропущена?',o:shuffle([x[1],x[2]]),a:x[1],why:x[4]||x[3]}},
+ world(x){return{big:x[0],q:x[1],o:shuffle(x[2]),a:x[3],why:x[4]}},
+ eng(x){const o=uniq(x[1],shuffle(ENG.map(y=>y[1])));return{big:x[0],q:'Как это по‑английски?',o,a:x[1],why:x[0]+' — '+x[1]}}
+};
+function build(k){
+ if(k=='math')return Array.from({length:5},gen.math);
+ const pool={rus:RUS,world:WORLD,eng:ENG}[k];
+ return shuffle(pool).slice(0,5).map(gen[k]);
+}
+let best={math:0,rus:0,world:0,eng:0},g=null;
+const app=document.getElementById('app');
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+
+function home(){
+ g=null;
+ const tot=Object.values(best).reduce((a,b)=>a+b,0);
+ app.innerHTML=`<span class="total">⭐ Звёзд собрано: ${tot} из 12</span>
+ <h1>Школа приключений</h1><p class="sub">Выбери предмет и ответь на 5 вопросов. Чем точнее, тем больше звёзд!</p>
+ <div class="grid">${Object.keys(S).map(k=>`<button class="sbj" style="--c:var(${S[k].c})" data-k="${k}"><span class="e">${S[k].e}</span><b>${S[k].n}</b><span>${S[k].t}</span><span class="st" aria-label="Звёзд: ${best[k]} из 3">${starStr(best[k])}</span></button>`).join('')}</div>`;
+}
+function start(k){g={k,l:build(k),i:0,s:0,lock:false};quiz()}
+function quiz(){
+ const x=g.l[g.i];g.lock=false;
+ app.innerHTML=`<div class="top" style="--c:var(${S[g.k].c})"><button class="ghost" data-act="home">← Назад</button>
+ <div class="dots" aria-label="Вопрос ${g.i+1} из 5">${g.l.map((_,k)=>`<i class="${k<g.i?'d':k==g.i?'n':''}"></i>`).join('')}</div></div>
+ <section class="card" style="--c:var(${S[g.k].c})"><div class="big">${x.big}</div><p class="q">${x.q}</p>
+ <div class="opts">${x.o.map((v,k)=>`<button class="opt" data-i="${k}">${v}</button>`).join('')}</div>
+ <p class="fb" role="status" aria-live="polite"></p>
+ <button class="go" hidden data-act="next">${g.i==4?'Узнать результат':'Дальше'}</button></section>`;
+}
+function answer(i){
+ if(g.lock)return;g.lock=true;
+ const x=g.l[g.i],btns=[...document.querySelectorAll('.opt')],ok=x.o[i]===x.a;
+ btns.forEach((b,k)=>{b.disabled=true;if(x.o[k]===x.a)b.classList.add('ok')});
+ if(!ok)btns[i].classList.add('bad'); else g.s++;
+ document.querySelector('.fb').textContent=(ok?'Верно! ':'Почти! Правильный ответ: '+x.a+'. ')+x.why;
+ const go=document.querySelector('.go');go.hidden=false;go.focus();
+}
+function result(){
+ const n=g.s==5?3:g.s>=3?2:g.s>=1?1:0;
+ best[g.k]=Math.max(best[g.k],n);
+ const msg=n==3?'Отлично! Ты настоящий знаток!':n==2?'Хорошо! Попробуй ещё раз — и будет три звезды.':'Хорошее начало! Попробуй ещё раз.';
+ app.innerHTML=`<section class="card" style="--c:var(${S[g.k].c})"><p class="q">${S[g.k].n}</p>
+ <div class="stars" style="color:#E5A800" aria-label="Звёзд: ${n} из 3">${starStr(n)}</div>
+ <div class="big" style="font-size:40px">${g.s} из 5</div><p class="q">${msg}</p>
+ <div class="row"><button class="go" data-act="again">Ещё раз</button><button class="ghost" data-act="home">К предметам</button></div></section>`;
+}
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.act=='home')home();
+ else if(b.dataset.act=='again')start(g.k);
+ else if(b.dataset.act=='next'){g.i++;g.i<5?quiz():result()}
+ else if(b.dataset.i!==undefined)answer(+b.dataset.i);
+ else if(b.dataset.k)start(b.dataset.k);
+});
+home();
+</script>
+</body>
+</html>
